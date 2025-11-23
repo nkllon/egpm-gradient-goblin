@@ -1,0 +1,68 @@
+
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix eg: <http://nkllon.org/ontology/egpm#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+eg:EGPMShapes a sh:NodeShape ;
+    rdfs:label "EGPM Top-Level Shapes" ;
+    sh:targetClass eg:LifeSystem .
+
+### LifeSystem Shape
+
+eg:LifeSystemShape a sh:NodeShape ;
+    sh:targetClass eg:LifeSystem ;
+    sh:property [
+        sh:path eg:preferredDissipationRate ;
+        sh:datatype xsd:double ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "LifeSystem SHOULD declare a preferredDissipationRate." ;
+    ] ;
+    sh:property [
+        sh:path eg:dissipates ;
+        sh:class eg:EnergyGradient ;
+        sh:minCount 1 ;
+        sh:message "LifeSystem SHOULD dissipate at least one EnergyGradient." ;
+    ] .
+
+### CulturalSystem Shape
+
+eg:CulturalSystemShape a sh:NodeShape ;
+    sh:targetClass eg:CulturalSystem ;
+    sh:property [
+        sh:path eg:culturalPressureFactor ;
+        sh:datatype xsd:double ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "CulturalSystem SHOULD declare a culturalPressureFactor." ;
+    ] ;
+    sh:property [
+        sh:path eg:createsGradient ;
+        sh:class eg:ArtificialGradient ;
+        sh:minCount 0 ;
+        sh:message "CulturalSystem MAY create or amplify ArtificialGradients." ;
+    ] .
+
+### GradientMismatch Shape
+
+eg:GradientMismatchShape a sh:NodeShape ;
+    sh:targetClass eg:GradientMismatch ;
+    sh:property [
+        sh:path eg:inducesStress ;
+        sh:class eg:StressState ;
+        sh:minCount 1 ;
+        sh:message "GradientMismatch SHOULD induce or be linked to a StressState." ;
+    ] .
+
+### StressState Shape
+
+eg:StressStateShape a sh:NodeShape ;
+    sh:targetClass eg:StressState ;
+    sh:property [
+        sh:path eg:stressIntegral ;
+        sh:datatype xsd:double ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "StressState SHOULD provide a stressIntegral (even if approximate)." ;
+    ] .

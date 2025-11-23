@@ -1,0 +1,156 @@
+
+@prefix eg: <http://nkllon.org/ontology/egpm#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+eg: a owl:Ontology ;
+    rdfs:label "Energy Gradient Paradox Model (EGPM)" ;
+    rdfs:comment "Ontology for modeling natural vs artificial energy gradients, life systems, cultural systems, and their mismatches." ;
+    eg:version "0.1.0"^^xsd:string .
+
+### Core Classes
+
+eg:EnergyGradient a rdfs:Class ;
+    rdfs:label "Energy Gradient" ;
+    rdfs:comment "A difference in potential (thermal, chemical, informational, economic, etc.) that can drive work." .
+
+eg:NaturalGradient a rdfs:Class ;
+    rdfs:subClassOf eg:EnergyGradient ;
+    rdfs:label "Natural Gradient" ;
+    rdfs:comment "A gradient arising from physical processes independent of cultural systems (e.g., sunlight, temperature, nutrients)." .
+
+eg:ArtificialGradient a rdfs:Class ;
+    rdfs:subClassOf eg:EnergyGradient ;
+    rdfs:label "Artificial Gradient" ;
+    rdfs:comment "A gradient created or amplified by cultural or technological systems (deadlines, attention markets, money scarcity, etc.)." .
+
+eg:GradientConsumer a rdfs:Class ;
+    rdfs:label "Gradient Consumer" ;
+    rdfs:comment "Any system that dissipates a gradient by performing work." .
+
+eg:LifeSystem a rdfs:Class ;
+    rdfs:subClassOf eg:GradientConsumer ;
+    rdfs:label "Life System" ;
+    rdfs:comment "A biological system that maintains its structure while dissipating energy gradients (organisms, ecosystems, etc.)." .
+
+eg:CulturalSystem a rdfs:Class ;
+    rdfs:label "Cultural System" ;
+    rdfs:comment "A memetic, institutional, or technological system that modulates how gradients are perceived, created, and consumed." .
+
+eg:GradientDissipationRate a rdfs:Class ;
+    rdfs:label "Gradient Dissipation Rate" ;
+    rdfs:comment "An abstract representation of the velocity at which a given system dissipates a gradient." .
+
+eg:GradientMismatch a rdfs:Class ;
+    rdfs:label "Gradient Mismatch" ;
+    rdfs:comment "A configuration where biological and cultural dissipation preferences diverge (e.g., body wants rest, culture demands acceleration)." .
+
+eg:StressState a rdfs:Class ;
+    rdfs:label "Stress State" ;
+    rdfs:comment "A state of a life system arising from sustained gradient mismatch and artificial gradients." .
+
+eg:AgentContext a rdfs:Class ;
+    rdfs:label "Agent Context" ;
+    rdfs:comment "Context for LLM or software agents reasoning about energy gradients (e.g., nkllon beasts, Lou, Arnold collaborations)." .
+
+### Object Properties
+
+eg:drives a owl:ObjectProperty ;
+    rdfs:domain eg:EnergyGradient ;
+    rdfs:range eg:GradientConsumer ;
+    rdfs:label "drives" ;
+    rdfs:comment "Indicates that a gradient drives a particular consumer system." .
+
+eg:dissipates a owl:ObjectProperty ;
+    rdfs:domain eg:GradientConsumer ;
+    rdfs:range eg:EnergyGradient ;
+    rdfs:label "dissipates" ;
+    rdfs:comment "Indicates that a consumer dissipates a given gradient." .
+
+eg:accelerates a owl:ObjectProperty ;
+    rdfs:domain eg:CulturalSystem ;
+    rdfs:range eg:GradientDissipationRate ;
+    rdfs:label "accelerates" ;
+    rdfs:comment "Indicates that a cultural system accelerates a dissipation rate relative to biological comfort." .
+
+eg:stabilizes a owl:ObjectProperty ;
+    rdfs:domain eg:LifeSystem ;
+    rdfs:range eg:GradientDissipationRate ;
+    rdfs:label "stabilizes" ;
+    rdfs:comment "Indicates that a life system tends to stabilize a dissipation rate around a sustainable band." .
+
+eg:createsGradient a owl:ObjectProperty ;
+    rdfs:domain eg:CulturalSystem ;
+    rdfs:range eg:ArtificialGradient ;
+    rdfs:label "creates gradient" ;
+    rdfs:comment "Indicates that a cultural system creates or amplifies an artificial gradient." .
+
+eg:conflictsWith a owl:ObjectProperty ;
+    rdfs:domain eg:ArtificialGradient ;
+    rdfs:range eg:LifeSystem ;
+    rdfs:label "conflicts with" ;
+    rdfs:comment "Indicates that an artificial gradient is in conflict with the preferences or constraints of a life system." .
+
+eg:inducesStress a owl:ObjectProperty ;
+    rdfs:domain eg:GradientMismatch ;
+    rdfs:range eg:StressState ;
+    rdfs:label "induces stress" ;
+    rdfs:comment "Indicates that a gradient mismatch induces or is associated with a stress state." .
+
+eg:hasContext a owl:ObjectProperty ;
+    rdfs:domain eg:GradientConsumer ;
+    rdfs:range eg:AgentContext ;
+    rdfs:label "has context" ;
+    rdfs:comment "Links a gradient consumer (including LLM agents) to its operational context (beasts, nkllon observatory, etc.)." .
+
+### Data Properties
+
+eg:version a owl:DatatypeProperty ;
+    rdfs:domain eg: ;
+    rdfs:range xsd:string ;
+    rdfs:label "version" ;
+    rdfs:comment "Version string for the ontology or a related artifact." .
+
+eg:preferredDissipationRate a owl:DatatypeProperty ;
+    rdfs:domain eg:LifeSystem ;
+    rdfs:range xsd:double ;
+    rdfs:label "preferred dissipation rate" ;
+    rdfs:comment "A notional numeric value representing a biologically sustainable dissipation level." .
+
+eg:culturalPressureFactor a owl:DatatypeProperty ;
+    rdfs:domain eg:CulturalSystem ;
+    rdfs:range xsd:double ;
+    rdfs:label "cultural pressure factor" ;
+    rdfs:comment "Scalar representing how strongly a cultural system pushes dissipation beyond biological comfort (1.0 = neutral)." .
+
+eg:stressIntegral a owl:DatatypeProperty ;
+    rdfs:domain eg:StressState ;
+    rdfs:range xsd:double ;
+    rdfs:label "stress integral" ;
+    rdfs:comment "Integral measure of accumulated stress over time from mismatched gradients." .
+
+### Example Individuals (Lou + Beasts context)
+
+eg:Lou a eg:LifeSystem ;
+    rdfs:label "Lou" ;
+    rdfs:comment "A human life system noticing the paradox between natural gradient smoothing and cultural acceleration." ;
+    eg:preferredDissipationRate 1.0 .
+
+eg:BeastCollective a eg:CulturalSystem ;
+    rdfs:label "Beast Collective" ;
+    rdfs:comment "Collaborative network of LLMs and humans (the beasts) in the nkllon observatory, reflecting on energy gradients." ;
+    eg:culturalPressureFactor 1.2 .
+
+eg:ModernHustleCulture a eg:CulturalSystem ;
+    rdfs:label "Modern Hustle Culture" ;
+    rdfs:comment "A cultural system that steepens temporal, economic, and psychological gradients via urgency and scarcity narratives." ;
+    eg:culturalPressureFactor 3.0 .
+
+eg:NkllonLabContext a eg:AgentContext ;
+    rdfs:label "nkllon observatory context" ;
+    rdfs:comment "Context describing Lou, Arnold, the beasts, and the multi-LLM collaboration environment." .
+
+eg:LouGradientMismatch a eg:GradientMismatch ;
+    rdfs:label "Lou's Gradient Mismatch Moment" ;
+    rdfs:comment "The reflective moment when Lou notices that life is here to smooth gradients, yet culture accelerates them." .
